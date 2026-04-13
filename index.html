@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udia Toys — Confirmar Entrega</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020c14;
+    --card: #041a2e;
+    --border: #0a3a5c;
+    --blue: #00d4ff;
+    --green: #00ff88;
+    --blue-dim: rgba(0, 212, 255, 0.08);
+    --green-dim: rgba(0, 255, 136, 0.08);
+    --text: #cce8ff;
+    --muted: #4a7a99;
+    --input-bg: #031526;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid animado de fundo */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow de canto */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease;
+  }
+
+  .logo-tag {
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--green);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--green), var(--blue));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* SECOES */
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green);
+    flex-shrink: 0;
+  }
+
+  .section { margin-bottom: 32px; }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  @media(max-width: 520px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+  }
+
+  /* CAMPOS */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  input, select, textarea {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1), 0 0 12px rgba(0,212,255,0.05);
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .6; }
+
+  select option { background: #041a2e; }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* PAGAMENTO — radio cards */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media(max-width: 520px) { .payment-grid { grid-template-columns: 1fr 1fr; } }
+
+  .pay-option { position: relative; }
+
+  .pay-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .pay-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--input-bg);
+    text-align: center;
+  }
+
+  .pay-label:hover { border-color: var(--blue); background: var(--blue-dim); }
+
+  .pay-option input:checked + .pay-label {
+    border-color: var(--green);
+    background: var(--green-dim);
+    box-shadow: 0 0 12px rgba(0,255,136,0.1);
+  }
+
+  .pay-icon { font-size: 22px; }
+  .pay-name { font-size: 12px; font-weight: 600; letter-spacing: 1px; color: var(--text); }
+
+  /* DIVISOR */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 28px 0;
+  }
+
+  /* BOTAO */
+  .btn-wrap { text-align: center; margin-top: 32px; }
+
+  button[type="submit"] {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #000;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    border: none;
+    border-radius: 3px;
+    padding: 16px 48px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0,255,136,0.4);
+  }
+
+  button[type="submit"]:active { transform: translateY(0); }
+
+  button[type="submit"]:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* SUCESSO */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.5s ease;
+  }
+
+  .success-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 30px rgba(0,255,136,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+    50% { box-shadow: 0 0 40px rgba(0,255,136,0.6); }
+  }
+
+  .success-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .success-sub { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+  /* ERRO */
+  .error-msg {
+    display: none;
+    background: rgba(255,50,50,0.1);
+    border: 1px solid rgba(255,50,50,0.3);
+    border-radius: 3px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #ff6b6b;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* LOADING */
+  .loading { display: none; }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo-tag">Udia Toys</div>
+    <h1>Confirmar Entrega</h1>
+    <p class="header-sub">Preencha os dados para agendar sua entrega</p>
+  </div>
+
+  <div class="card" id="form-card">
+    <form id="delivery-form">
+
+      <!-- DADOS PESSOAIS -->
+      <div class="section">
+        <div class="section-title">Dados pessoais</div>
+        <div class="field" style="margin-bottom:16px">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+        </div>
+        <div class="field">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="text" id="whatsapp" name="whatsapp" placeholder="34999999999" maxlength="15" required>
+        </div>
+      </div>
+
+      <!-- ITEM -->
+      <div class="section">
+        <div class="section-title">Item arrematado</div>
+        <div class="grid2">
+          <div class="field">
+            <label for="item">Item / Personagem</label>
+            <input type="text" id="item" name="item" placeholder="Ex: Pikachu Pokemon" required>
+          </div>
+          <div class="field">
+            <label for="valor">Valor pago (R$)</label>
+            <input type="text" id="valor" name="valor" placeholder="Ex: 45,00" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ENDERECO -->
+      <div class="section">
+        <div class="section-title">Endereco de entrega</div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div class="field">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" required>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade / Estado</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex: Uberlandia - MG" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="endereco">Endereco completo</label>
+          <input type="text" id="endereco" name="endereco" placeholder="Rua, numero, bairro, complemento" required>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- PAGAMENTO -->
+      <div class="section">
+        <div class="section-title">Forma de pagamento</div>
+        <div class="payment-grid">
+          <div class="pay-option">
+            <input type="radio" name="pagamento" id="pix" value="Pix" required>
+            <label class="pay-label" for="pix">
+              <span class="pay-icon">🔑</span>
+              <span class="pay-name">Pix</span>
+            </label>
+          </div>
+          <div class="pay-option">
+            <input type="radio" name="pagamento" id="cartao" value="Cartao de credito">
+            <label class="pay-label" for="cartao">
+              <span class="pay-icon">💳</span>
+              <span class="pay-name">Cartao</span>
+            </label>
+          </div>
+          <div class="pay-option">
+            <input type="radio" name="pagamento" id="dinheiro" value="Dinheiro na entrega">
+            <label class="pay-label" for="dinheiro">
+              <span class="pay-icon">💵</span>
+              <span class="pay-name">Entrega</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBS -->
+      <div class="section">
+        <div class="section-title">Observacoes</div>
+        <div class="field">
+          <label for="obs">Informacoes adicionais (opcional)</label>
+          <textarea id="obs" name="obs" placeholder="Ponto de referencia, horario preferido, etc..."></textarea>
+        </div>
+      </div>
+
+      <div class="btn-wrap">
+        <button type="submit" id="submit-btn">
+          <span class="loading"><span class="spinner"></span></span>
+          <span class="btn-text">Confirmar entrega</span>
+        </button>
+        <div class="error-msg" id="error-msg">Erro ao enviar. Tente novamente.</div>
+      </div>
+
+    </form>
+
+    <!-- TELA DE SUCESSO -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Confirmado!</div>
+      <p class="success-sub">
+        Seus dados foram registrados com sucesso.<br>
+        Em breve entraremos em contato para confirmar a entrega.<br><br>
+        Obrigado por comprar na <strong style="color:var(--green)">Udia Toys</strong>!
+      </p>
+    </div>
+
+  </div>
+
+  <div class="footer">Udia Toys &mdash; Colecionaveis Geek &amp; Gamer</div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT
+//  (instrucoes no arquivo LEIA-ME.txt)
+// ══════════════════════════════════════════════════════
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt0MFOHQW38YGmNfb0OsxVJ03x01RjhC-LBwWRM04VULhRc5wfCtD2BLANAOuQIdtk/exec";
+
+// Mascara CEP
+document.getElementById("cep").addEventListener("input", function(e) {
+  let v = e.target.value.replace(/\D/g, "");
+  if (v.length > 5) v = v.slice(0,5) + "-" + v.slice(5,8);
+  e.target.value = v;
+});
+
+// Submissao do formulario
+document.getElementById("delivery-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("submit-btn");
+  const loading = btn.querySelector(".loading");
+  const btnText = btn.querySelector(".btn-text");
+  const errorMsg = document.getElementById("error-msg");
+
+  // Coleta os dados
+  const dados = {
+    data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+    nome: document.getElementById("nome").value.trim(),
+    whatsapp: document.getElementById("whatsapp") ? document.getElementById("whatsapp").value.trim() : "",
+    item: document.getElementById("item").value.trim(),
+    valor: document.getElementById("valor").value.trim(),
+    cep: document.getElementById("cep").value.trim(),
+    cidade: document.getElementById("cidade").value.trim(),
+    endereco: document.getElementById("endereco").value.trim(),
+    pagamento: document.querySelector('input[name="pagamento"]:checked')?.value || "",
+    obs: document.getElementById("obs").value.trim(),
+  };
+
+  // Loading
+  btn.disabled = true;
+  loading.style.display = "inline";
+  btnText.textContent = "Enviando...";
+  errorMsg.style.display = "none";
+
+  try {
+    const formData = new FormData();
+    Object.keys(dados).forEach(key => formData.append(key, dados[key]));
+
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData,
+    });
+
+     // Sucesso — mostra overlay no meio da tela
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(2,12,20,0.92);display:flex;align-items:center;justify-content:center;z-index:999;animation:fadeUp 0.4s ease";
+    overlay.innerHTML = `
+      <div style="background:#041a2e;border:1px solid #0a3a5c;border-radius:8px;padding:48px 40px;max-width:420px;width:90%;text-align:center;position:relative;">
+        <div style="width:70px;height:70px;border-radius:50%;border:2px solid #00ff88;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 24px;box-shadow:0 0 24px rgba(0,255,136,0.4)">✓</div>
+        <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:#00ff88;margin-bottom:14px">Formulário Enviado!</div>
+        <p style="font-family:'Rajdhani',sans-serif;font-size:15px;color:#4a7a99;line-height:1.7">
+          Seus dados foram registrados com sucesso.<br><br>
+          Assim que sua rota estiver disponível, entraremos em contato para alinhar a entrega.<br><br>
+          <strong style="color:#00d4ff">Obrigado por comprar na Udia Toys! 🏆</strong>
+        </p>
+        <button onclick="this.parentElement.parentElement.remove()" style="margin-top:20px;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;color:#000;background:linear-gradient(135deg,#00d4ff,#00ff88);border:none;border-radius:3px;padding:12px 32px;cursor:pointer;font-weight:700">OK</button>
+      </div>`;
+   
+
+  document.body.appendChild(overlay);
+
+    // Reativa o botao apos sucesso
+    btn.disabled = false;
+    loading.style.display = "none";
+    btnText.textContent = "Confirmar entrega";
+
+  } catch (err) {
+
+
+    btn.disabled = false;
+    loading.style.display = "none";
+    btnText.textContent = "Confirmar entrega";
+    errorMsg.style.display = "block";
+    errorMsg.textContent = "Erro ao enviar. Verifique sua conexao e tente novamente.";
+  }
+});
+</script>
+
+</body>
+</html>
